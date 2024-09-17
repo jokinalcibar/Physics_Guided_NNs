@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 # Step 1: Define the Bayesian Neural Network model
 def build_model():
     model = Sequential([
-        Dense(16, activation='relu', input_shape=(1,)),
+        Dense(64, activation='relu', input_shape=(1,)),
         Dense(32, activation='relu'),
         # Dense(100, activation='relu'),
         Dense(1, activation='linear')
@@ -48,7 +48,7 @@ model = build_model()
 optimizer = Adam(learning_rate=0.001)
 
 # Training parameters
-epochs = 50
+epochs = 100
 steps_per_epoch = len(x_train) // batch_size
 progbar = Progbar(steps_per_epoch)
 
@@ -76,6 +76,7 @@ y_pred = model.predict(x_test)
 # Plot the results
 plt.figure()
 plt.plot(x_test, y_test, label='Exact Solution', color='blue')
+# plt.plot(x_train, y_train, label='train', color='orange')
 plt.plot(x_test, y_pred, label='PINN Prediction', color='red', linestyle='dashed')
 plt.title('Solving ODE dy/dx + y = 0 using PINN Method')
 plt.xlabel('x')

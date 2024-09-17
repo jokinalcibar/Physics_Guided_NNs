@@ -6,6 +6,7 @@ from tensorflow.keras import Sequential
 from tensorflow.keras.layers import RNN, Dense, Layer
 from tensorflow.keras.optimizers import RMSprop
 from tensorflow.python.framework import tensor_shape
+import configs.config as cfg
 
 """da/dN = C(ΔK)^m --> Where, da/dN is the crack growth rate (change in crack length per load cycle)
     ΔK is the stress intensity factor range
@@ -30,7 +31,11 @@ class EulerIntegratorCell(Layer):
 
     def call(self, inputs, states):
         inputs = convert_to_tensor(inputs)  # current Strain (tension)
+        print("**inputs**")
+        print(inputs)
         a_tm1 = convert_to_tensor(states)  # previous cell state (previous crack length)
+        print("##states##")
+        print(a_tm1)
         x_d_tm1 = concat((inputs, a_tm1[0, :]), axis=1)
         dk_t = self.dKlayer(x_d_tm1)  # predicts the stress intensity factor range (ΔK) based on the current strain and previous crack length
         da_t = self.C * (dk_t ** self.m)  # C(ΔK)^m
@@ -71,9 +76,12 @@ if __name__ == "__main__":
     [C, m] = [1.5E-11, 3.8]
 
     # data
-    Strain = np.asarray(pd.read_csv('../../../Data/euler_data/Strain.csv'))[:, :, np.newaxis]
-    atrain = np.asarray(pd.read_csv('../../../Data/euler_data/atrain.csv'))
-    a0 = np.asarray(pd.read_csv('../../../Data/euler_data/a0.csv'))[0, 0] * np.ones((Strain.shape[0], 1))
+    Strain = np.asarray(pd.read_csv(f'{cfg.euler_dataset_path}/Strain.csv'))[:, :, np.newaxis]
+    # Strain = np.asarray(pd.read_csv('/home/jalcibar/Documents/MGEP Dropbox/Jokin Alcibar Ibarzabal/PhD/Code/Physics_Guided_NNs/data/raw/euler_data/Strain.csv'))[:, :, np.newaxis]
+    atrain = np.asarray(pd.read_csv(f'{cfg.euler_dataset_path}/atrain.csv'))
+    # atrain = np.asarray(pd.read_csv("/home/jalcibar/Documents/MGEP Dropbox/Jokin Alcibar Ibarzabal/PhD/Code/Physics_Guided_NNs/data/raw/euler_data/atrain.csv"))
+    a0 = np.asarray(pd.read_csv(f'{cfg.euler_dataset_path}/a0.csv'))[0, 0] * np.ones((Strain.shape[0], 1))
+    # a0 = np.asarray(pd.read_csv('/home/jalcibar/Documents/MGEP Dropbox/Jokin Alcibar Ibarzabal/PhD/Code/Physics_Guided_NNs/data/raw/euler_data/a0.csv'))[0, 0] * np.ones((Strain.shape[0], 1))
 
     # stress-intensity layer
     dKlayer = Sequential()

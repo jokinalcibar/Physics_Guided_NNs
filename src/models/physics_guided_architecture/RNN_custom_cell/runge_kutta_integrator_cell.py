@@ -12,6 +12,7 @@ from tensorflow import float32, concat, convert_to_tensor, linalg
 from tensorflow.keras import Sequential
 from tensorflow.keras.layers import RNN, Layer
 from tensorflow.keras.optimizers import RMSprop
+import configs.config as cfg
 
 
 class RungeKuttaIntegratorCell(Layer):
@@ -75,7 +76,7 @@ if __name__ == "__main__":
     k = np.array([2e3, 1e3, 5e3], dtype='float32')
 
     # data
-    df = pd.read_csv('../../../Data/runge_kutta_data/data.csv')
+    df = pd.read_csv(f'{cfg.runge_dataset_path}/data.csv')
     t = df[['t']].values
     dt = (t[1] - t[0])[0]
     utrain = df[['u0', 'u1']].values[np.newaxis, :, :]

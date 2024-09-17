@@ -1,1 +1,1 @@
-# Physics_Guided_NNs
+# Physics Guided Neural Networks
