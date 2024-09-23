@@ -8,6 +8,9 @@ import configs.config as cfg
 tfd = tfp.distributions
 tfpl = tfp.layers
 
+print(tf.__version__)
+print(tfp.__version__)
+
 # Set random seed for reproducibility
 tf.random.set_seed(42)
 np.random.seed(42)
@@ -139,8 +142,6 @@ class PhysicsInformedBNN(tf.keras.Model):
 # Create and compile the model
 model = PhysicsInformedBNN(x_train.shape, alpha=0.4, beta=0.4, rho=0.2)
 model.compile(optimizer=tf.optimizers.Adam(learning_rate=0.01))
-model.build(input_shape=(None, 1))
-model.summary()
 
 # Define Callbacks
 model_checkpoint_callback = tf.keras.callbacks.ModelCheckpoint(
@@ -216,9 +217,9 @@ df_pred = pd.DataFrame(results)
 # Plot the results
 fig, ax = plt.subplots(figsize=(10, 6))
 ax.tick_params(labelsize=12)
-ax.set_ylabel("Capacity (Ah)", fontsize=16)
-ax.set_xlabel("Cycles", fontsize=16)
-plt.title('Degradation')
+ax.set_ylabel("Y", fontsize=16)
+ax.set_xlabel("X", fontsize=16)
+plt.title('Exponential Decay')
 plt.plot(x_test, df_pred["Actual"], linestyle='-', color='black', linewidth=1.5, label='Ground Truth')
 plt.plot(x_test, df_pred["Pred_mean"], linestyle='-', alpha=0.8, label='Expected Value')
 ax.fill_between(x_test.flatten(),
